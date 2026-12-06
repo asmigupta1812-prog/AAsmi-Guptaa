@@ -1,5 +1,6 @@
 import {ChevronLeft, ChevronRight} from 'lucide-react';
 import {ECOSYSTEM_PILLARS} from '../data/pioneerData';
+import {ResilientPhoto} from './ResilientPhoto';
 
 interface EcosystemSectionProps {
   activeIndex: number;
@@ -82,8 +83,27 @@ export function EcosystemSection({
             </div>
           </div>
 
-          <div className="lg:col-span-6 min-h-[220px] lg:min-h-[320px] flex flex-col justify-end lg:items-end pointer-events-none">
-            <div className="rounded-lg bg-[#1A060A]/85 border border-[#FCA5A5]/35 px-4 py-2.5 text-left lg:text-right">
+          <div className="lg:col-span-6 flex flex-col gap-4 lg:items-end">
+            <div className="w-full max-w-[440px] rounded-xl bg-white border border-[#FECACA]/45 overflow-hidden shadow-md">
+              <div className="aspect-[4/3] w-full bg-[#FEF2F2] overflow-hidden">
+                <ResilientPhoto
+                  src={active.imageUrl}
+                  alt={active.imageAlt}
+                  loading="eager"
+                  className="w-full h-full object-cover object-top"
+                />
+              </div>
+              <div className="px-4 py-3 bg-white border-t border-[#E4E4E7] flex items-center justify-between gap-3">
+                <p className="font-mono-hud text-xs text-[#18181B] font-medium truncate">
+                  {active.imageCaption}
+                </p>
+                <span className="font-mono-hud text-[11px] text-[#B91C1C] shrink-0">
+                  {active.indexLabel} / 03
+                </span>
+              </div>
+            </div>
+
+            <div className="rounded-lg bg-[#1A060A]/85 border border-[#FCA5A5]/35 px-4 py-2.5 text-left lg:text-right pointer-events-none">
               <p className="font-mono-hud text-xs text-white">
                 3D Particle Constellation · {active.shape.toUpperCase()} MODE
               </p>
@@ -97,3 +117,4 @@ export function EcosystemSection({
     </section>
   );
 }
+

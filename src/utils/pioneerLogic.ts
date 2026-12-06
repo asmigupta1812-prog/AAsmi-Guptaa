@@ -127,3 +127,21 @@ export function createSubmissionRecord(
     submittedAt: now.toISOString(),
   };
 }
+
+export type GalleryCategoryFilter = 'all' | 'campus' | 'events' | 'achievers';
+
+export interface FilterableGalleryPhoto {
+  id: string;
+  category: Exclude<GalleryCategoryFilter, 'all'>;
+}
+
+export function filterGalleryPhotos<T extends FilterableGalleryPhoto>(
+  photos: readonly T[],
+  category: GalleryCategoryFilter,
+): T[] {
+  if (category === 'all') {
+    return [...photos];
+  }
+  return photos.filter((photo) => photo.category === category);
+}
+

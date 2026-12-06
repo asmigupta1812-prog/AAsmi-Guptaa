@@ -4,6 +4,7 @@ import {
   computeScrollAtmosphere,
   createSubmissionRecord,
   cycleIndex,
+  filterGalleryPhotos,
   isValidIndianPhone,
   validateCounsellingForm,
 } from './pioneerLogic';
@@ -83,3 +84,26 @@ test('createSubmissionRecord trims values and preserves timestamp', () => {
   assert.equal(record.notes, 'Class 10 CBSE');
   assert.equal(record.submittedAt, '2026-12-06T09:00:00.000Z');
 });
+
+test('filterGalleryPhotos returns full list for all and filters accurately by category', () => {
+  const sample = [
+    {id: 'c1', category: 'campus' as const},
+    {id: 'e1', category: 'events' as const},
+    {id: 'a1', category: 'achievers' as const},
+    {id: 'c2', category: 'campus' as const},
+  ];
+  assert.equal(filterGalleryPhotos(sample, 'all').length, 4);
+  assert.deepEqual(
+    filterGalleryPhotos(sample, 'campus').map((p) => p.id),
+    ['c1', 'c2'],
+  );
+  assert.deepEqual(
+    filterGalleryPhotos(sample, 'events').map((p) => p.id),
+    ['e1'],
+  );
+  assert.deepEqual(
+    filterGalleryPhotos(sample, 'achievers').map((p) => p.id),
+    ['a1'],
+  );
+});
+

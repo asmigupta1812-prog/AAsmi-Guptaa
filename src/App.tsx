@@ -1,4 +1,5 @@
 import {useCallback, useEffect, useRef, useState} from 'react';
+import {CampusGallerySection} from './components/CampusGallerySection';
 import {CentresSection} from './components/CentresSection';
 import {EcosystemSection} from './components/EcosystemSection';
 import {Footer} from './components/Footer';
@@ -126,6 +127,7 @@ export default function App() {
           onToggleAudio={handleToggleAudio}
           onExplorePrograms={() => navigateToSection('programs')}
           onVisitCentres={() => navigateToSection('centres')}
+          onOpenGallery={() => navigateToSection('gallery')}
         />
 
         <ProgramsSection onSelectProgram={handleSelectProgram} />
@@ -138,6 +140,8 @@ export default function App() {
             setActivePillarIndex(idx);
           }}
         />
+
+        <CampusGallerySection />
 
         <CentresSection preselectedProgramId={preselectedProgramId} />
       </main>

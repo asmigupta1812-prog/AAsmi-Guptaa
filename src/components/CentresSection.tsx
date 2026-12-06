@@ -3,6 +3,7 @@ import {useEffect, useState} from 'react';
 import {
   CHANDIGARH_CENTRES,
   INSTITUTE_INFO,
+  INSTITUTE_MEDIA,
   PROGRAMS,
 } from '../data/pioneerData';
 import {
@@ -11,6 +12,7 @@ import {
   type CounsellingSubmission,
   type CounsellingValidationErrors,
 } from '../utils/pioneerLogic';
+import {ResilientPhoto} from './ResilientPhoto';
 
 interface CentresSectionProps {
   preselectedProgramId: string;
@@ -101,7 +103,7 @@ export function CentresSection({preselectedProgramId}: CentresSectionProps) {
       <div className="max-w-[1200px] mx-auto px-5 sm:px-8 lg:px-11">
         <div className="mb-12 max-w-2xl">
           <p className="font-mono-hud text-xs tracking-wider text-[#FECACA] mb-3">
-            04 · Chandigarh Centres &amp; Counselling
+            05 · Chandigarh Centres &amp; Counselling
           </p>
           <h2
             className="font-display text-white font-semibold tracking-tight leading-tight"
@@ -114,9 +116,25 @@ export function CentresSection({preselectedProgramId}: CentresSectionProps) {
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Branches & Direct Contact Column */}
-          <div className="lg:col-span-6 flex flex-col gap-6">
+          <div className="lg:col-span-6 flex flex-col gap-5">
+            <div className="rounded-xl bg-white text-[#18181B] border border-[#FECACA]/45 overflow-hidden shadow-sm">
+              <div className="aspect-[16/10] w-full bg-[#FEF2F2] overflow-hidden">
+                <ResilientPhoto
+                  src={INSTITUTE_MEDIA.centreBannerUrl}
+                  alt={INSTITUTE_MEDIA.centreBannerAlt}
+                  loading="lazy"
+                  className="w-full h-full object-cover object-center"
+                />
+              </div>
+              <div className="px-5 py-3 border-t border-[#E4E4E7] flex items-center justify-between gap-2">
+                <p className="font-mono-hud text-xs text-[#991B1B] font-medium">
+                  Pioneer Education Chandigarh Centre · Sector 40-D &amp; 20-D
+                </p>
+              </div>
+            </div>
+
             {CHANDIGARH_CENTRES.map((centre) => (
               <div
                 key={centre.id}

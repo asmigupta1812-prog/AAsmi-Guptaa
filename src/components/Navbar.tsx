@@ -10,6 +10,7 @@ const NAV_LINKS = [
   {id: 'overview', label: 'Overview'},
   {id: 'programs', label: 'Programs'},
   {id: 'ecosystem', label: 'Ecosystem'},
+  {id: 'gallery', label: 'Gallery'},
   {id: 'centres', label: 'Centres'},
 ];
 
