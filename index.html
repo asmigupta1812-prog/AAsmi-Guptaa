@@ -21,6 +21,23 @@
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <script>
+      (function () {
+        if (window.location.hostname.endsWith('github.io')) {
+          window.addEventListener('DOMContentLoaded', function () {
+            var rawEntry = document.querySelector('script[src="/src/main.tsx"]');
+            if (rawEntry && !window.location.pathname.includes('/docs/')) {
+              var base = window.location.pathname.endsWith('/')
+                ? window.location.pathname
+                : window.location.pathname + '/';
+              window.location.replace(
+                base + 'docs/' + window.location.search + window.location.hash
+              );
+            }
+          });
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
