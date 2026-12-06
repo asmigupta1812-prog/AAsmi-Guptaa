@@ -1,0 +1,116 @@
+import {ArrowDownRight, Volume2, VolumeX} from 'lucide-react';
+import {INSTITUTE_INFO} from '../data/pioneerData';
+
+interface HeroSectionProps {
+  audioEnabled: boolean;
+  onToggleAudio: () => void;
+  onExplorePrograms: () => void;
+  onVisitCentres: () => void;
+}
+
+export function HeroSection({
+  audioEnabled,
+  onToggleAudio,
+  onExplorePrograms,
+  onVisitCentres,
+}: HeroSectionProps) {
+  return (
+    <section
+      id="overview"
+      className="relative min-h-[92vh] pt-24 pb-12 flex flex-col justify-between"
+    >
+      <div className="max-w-[1200px] w-full mx-auto px-5 sm:px-8 lg:px-11 my-auto py-8">
+        <div className="max-w-[580px] rounded-xl bg-white/92 border border-[#B91C1C]/20 p-6 sm:p-9 shadow-sm">
+          <p className="font-mono-hud text-xs tracking-wider text-[#B91C1C] font-medium mb-4">
+            Chandigarh · Est. {INSTITUTE_INFO.establishedYear} · Led by {INSTITUTE_INFO.founder}
+          </p>
+
+          <h1
+            className="font-display text-[#18181B] font-semibold tracking-tight leading-[1.06] mb-5"
+            style={{
+              fontSize: 'clamp(2.2rem, 4vw, 3.45rem)',
+              textWrap: 'balance',
+            }}
+          >
+            Academic rigor built from first principles.
+          </h1>
+
+          <p className="text-[#3F3F46] text-base leading-relaxed mb-7 max-w-[54ch]">
+            {INSTITUTE_INFO.manifestoText}
+          </p>
+
+          <div className="flex flex-wrap items-center gap-4">
+            <button
+              type="button"
+              onClick={onExplorePrograms}
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-md bg-[#B91C1C] text-white font-mono-hud text-xs font-semibold hover:bg-[#991B1B] transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DC2626]"
+            >
+              <span>Explore Programs</span>
+              <ArrowDownRight className="w-4 h-4" />
+            </button>
+
+            <button
+              type="button"
+              onClick={onVisitCentres}
+              className="inline-flex items-center px-4 py-3 rounded-md border border-[#B91C1C]/35 text-[#991B1B] font-mono-hud text-xs font-medium hover:bg-[#FEF2F2] transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0"
+            >
+              Sector 40-D &amp; 20-D Centres
+            </button>
+          </div>
+
+          <div className="mt-7 pt-5 border-t border-[#B91C1C]/15 grid grid-cols-3 gap-3 sm:gap-4 text-left">
+            <div>
+              <p className="font-mono-hud text-[11px] sm:text-xs text-[#71717A]">Boards</p>
+              <p className="text-xs sm:text-sm font-semibold text-[#18181B] mt-0.5 tabular-nums whitespace-nowrap">
+                Classes 7–12
+              </p>
+            </div>
+            <div>
+              <p className="font-mono-hud text-[11px] sm:text-xs text-[#71717A]">Subjects</p>
+              <p className="text-xs sm:text-sm font-semibold text-[#18181B] mt-0.5 whitespace-nowrap">
+                Math · Sci · Eng
+              </p>
+            </div>
+            <div>
+              <p className="font-mono-hud text-[11px] sm:text-xs text-[#71717A]">Entrances</p>
+              <p className="text-xs sm:text-sm font-semibold text-[#18181B] mt-0.5 whitespace-nowrap">
+                JEE · NDA · NTSE
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom HUD Strip */}
+      <div className="max-w-[1200px] w-full mx-auto px-5 sm:px-8 lg:px-11 flex flex-wrap items-center justify-between gap-4">
+        <p className="font-mono-hud text-xs text-[#18181B] bg-white/90 border border-[#B91C1C]/15 px-3 py-1.5 rounded">
+          {INSTITUTE_INFO.scrollCue}
+        </p>
+
+        <div className="flex items-center gap-3">
+          <a
+            href={INSTITUTE_INFO.instagramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-mono-hud text-xs text-[#991B1B] bg-white/90 border border-[#B91C1C]/15 hover:bg-white px-3 py-2 rounded transition-colors duration-150 whitespace-nowrap shrink-0"
+          >
+            Instagram
+          </a>
+          <button
+            type="button"
+            onClick={onToggleAudio}
+            aria-pressed={audioEnabled}
+            className="inline-flex items-center gap-2 font-mono-hud text-xs text-[#18181B] bg-white/90 border border-[#B91C1C]/15 hover:bg-white px-3 py-2 rounded transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0"
+          >
+            {audioEnabled ? (
+              <Volume2 className="w-3.5 h-3.5 text-[#B91C1C]" />
+            ) : (
+              <VolumeX className="w-3.5 h-3.5 text-[#71717A]" />
+            )}
+            <span>Sound: {audioEnabled ? 'On' : 'Off'}</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  );
+}
